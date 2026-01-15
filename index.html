@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Coding Portfolio</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Base Styles */
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background-color: #8DC28D; /* fixed green background */
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background-color: #2e7d32;
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    font-size: 2.2em;
+    font-weight: 600;
+    z-index: 100;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #a5d6a7;
+  }
+
+  section {
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  h2 {
+    background-color: #a5d6a7;
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 50px;
+    color: #1b5e20;
+    margin-bottom: 50px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 2em;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Project Card */
+  .project-card {
+    display: flex;
+    flex-direction: row;
+    background-color: #c8e6c9;
+    border-radius: 25px;       
+    overflow: hidden;           
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+  }
+
+  .project-card:hover {
+    transform: scale(1.02);
+    background-color: #dcedc8;
+  }
+
+  .project-card img {
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .project-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-content h3 {
+    margin: 0 0 10px;
+    color: #1b5e20;
+    font-weight: 600;
+  }
+
+  .project-content p {
+    margin: 0;
+    color: #2e7d32;
+  }
+
+  footer {
+    background-color: #2e7d32;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 25px 25px 0 0;
+  }
+
+  /* Responsive */
+  @media(max-width: 768px){
+    .project-card {
+      flex-direction: column;
+      align-items: center;
+    }
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      border-radius: 25px 25px 0 0;
+    }
+    .project-content {
+      text-align: center;
+    }
+  }
+
+  /* Standalone screenshots */
+  .screenshot {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 25px;
+  }
+
+  /* Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(141, 194, 141, 0.9); /* semi-transparent green overlay */
+  }
+
+  .modal-content {
+  background-color: #c8e6c9;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 600px;
+  max-height: 80vh;          /* limit height to viewport */
+  overflow: auto;            /* add scroll if content is too tall */
+  white-space: pre-wrap;     /* wrap long lines */
+  word-wrap: break-word;     /* break words if necessary */
+  font-family: monospace;
+  color: #1b5e20;
+}
+
+
+  .modal-content pre {
+    margin: 0;
+  }
+
+  .close {
+    color: #1b5e20;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close:hover {
+    color: #2e7d32;
+  }
+
+</style>
+</head>
+<body>
+
+<header id="header">
+  Evy's Coding Portfolio
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>Hello! This is my portfolio for computer science class. These programs are in Python and HTML. </p>
+</section>
+
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="projects">
+    <!-- Project 1 -->
+    <div class="project-card">
+      <img src="coolmandela.png" alt="Screenshot of my project">
+      <div class="project-content">
+        <h3>Mandela Project</h3>
+        <p>A program that draws customizable mandelas. (click for code)</p>
+      </div>
+    </div>
+    <!-- Project 2 -->
+    <div class="project-card">
+      <img src="flower.png" alt="Project 2">
+      <div class="project-content">
+        <h3>Flower Project</h3>
+        <p>A program that draws customizable flowers.</p>
+      </div>
+    </div>
+    <!-- Project 3 -->
+    <div class="project-card">
+      <img src="sago.png" alt="Project 3">
+      <div class="project-content">
+        <h3>Sago Program</h3>
+        <p>A program that draws customizable bowls of sago. (click for code)</p>
+      </div>
+    </div>
+    <!-- Project 4 -->
+    <div class="project-card">
+      <img src="chatgpt.jpg" alt="Project 4">
+      <div class="project-content">
+        <h3>AI Escape Room</h3>
+        <p>A prompt that makes an AI escape room when given to a chatbot. (click for prompt)</p>
+      </div>
+    </div>
+    <!-- Project 5 -->
+    <div class="project-card">
+      <img src="bobawebsite.png" alt="Project 5">
+      <div class="project-content">
+        <h3>Recipe Website</h3>
+        <p>A website that has a recipe for boba milk tea. (https://evyyh.github.io/Boba-Recipe-Website/) Inspect for code!</p>
+      </div>
+    </div>
+    <!-- Project 6 -->
+    <div class="project-card">
+      <img src="naturechart.png" alt="Project 6">
+      <div class="project-content">
+        <h3>Nature Graph</h3>
+        <p>A graph that shows every time I saw nature and facts about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 My Green Portfolio. All rights reserved.
+</footer>
+
+<!-- Modal -->
+<div id="codeModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <pre id="codeDisplay"></pre>
+  </div>
+</div>
+
+<script>
+  // Modal JS
+  const modal = document.getElementById('codeModal');
+  const codeDisplay = document.getElementById('codeDisplay');
+  const closeBtn = document.querySelector('.close');
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const projectName = card.querySelector('h3').textContent;
+      let code = '';
+      if(projectName === 'Mandela Project'){
+        code = `import turtle
+import random
+screen = turtle.Screen()
+tina = turtle.Turtle()
+tina.shape('turtle')
+tina.speed(-1)
+number_of_shapes = screen.textinput("Number of shapes", "How many shapes to draw?")
+number_of_shapes = int(number_of_shapes)
+
+number_of_sides = screen.textinput("number of sides", "How many sides should the base shape have? No numbers less than 2.")
+number_of_sides = int(number_of_sides)
+
+color = screen.textinput("Color of Shape", "What color should the shapes be?")
+
+repeat_amount = screen.textinput("Repeat Amount", "How many times should the base shape repeat?")
+repeat_amount = int(repeat_amount)
+
+if number_of_shapes > 3:
+    tina.speed(-2)
+    
+if repeat_amount > 15:
+    tina.speed(-2)
+
+tina.color(color)
+tina.begin_fill()
+
+for i in range (number_of_shapes):
+    for i in range (repeat_amount):
+        for i in range(number_of_sides):
+            #tina.right(72)
+            tina.right(360/number_of_sides)
+            tina.forward(500/number_of_sides)
+        tina.right(360/repeat_amount)
+    tina.right(360/number_of_shapes)
+    tina.penup()
+    tina.forward(100)
+    tina.pendown()
+    
+tina.end_fill()
+tina.hideturtle()
+`;
+      } else if(projectName === 'Flower Project'){
+        code = `Oops! Looks like I lost this code. Permanently.`;
+      } else if(projectName === 'Sago Program'){
+        code = `import turtle
+import random
+sxcreen = turtle.Screen()
+tina = turtle.Turtle()
+screen.setup(width=700, height=750)
+tina.shape("turtle")
+tina.speed(0)
+screen.bgcolor("powder blue")
+
+flavor = screen.textinput("Flavor", "what flavor should the sago be? Taro, mango, strawberry, coconut, matcha.")
+jelly = screen.textinput("Jelly amount","Do you want jelly?")
+jelly_flavor = screen.textinput("Jelly","what flavor jelly do you want? Coconut, mango, lychee, grass")
+mango = screen.textinput("Mango", "do you want mango?")
+strawberry = screen.textinput("Strawberry amount", "Do you want strawberries?")
+raspberry = screen.textinput("Raspberry amount", "Do you want raspberries?")
+mint = screen.textinput("Mint amount", "Do you want mint?")
+
+if mango == "yes":
+    mango_amount = 8
+else:
+    mango_amount = 0
+    
+if jelly == "yes":
+    jelly_amount = 10
+else:
+    jelly_amount = 0
+    
+if strawberry == "yes":
+    strawberry_amount = 4
+else:
+    strawberry_amount = 0
+    
+if mint == "yes":
+    mint_amount = 1
+else:
+    mint_amount = 0
+        
+if raspberry == "yes":
+    raspberry_amount = 5
+else:
+    raspberry_amount = 0
+
+tina.color("steel blue")
+tina.penup()
+tina.right(90)
+tina.forward(150)
+tina.left(90)
+tina.pendown()
+tina.begin_fill()
+tina.circle(150)
+tina.end_fill()
+
+if flavor == "taro":
+    tina.color("medium purple")
+elif flavor == "mango":
+    tina.color("gold")
+elif flavor == "strawberry":
+    tina.color("pink")
+elif flavor == "coconut":
+    tina.color("old lace")
+elif flavor == "matcha":
+    tina.color("yellow green")
+
+tina.penup()
+tina.left(90)
+tina.forward(20)
+tina.right(90)
+tina.pendown()
+tina.begin_fill()
+tina.circle(130)
+tina.end_fill()
+
+if flavor == "taro":
+    tina.color("dark slate blue")
+elif flavor == "mango":
+    tina.color("dark orange")
+elif flavor == "strawberry":
+    tina.color("pale violet red")
+elif flavor == "coconut":
+    tina.color("moccasin")
+elif flavor == "matcha":
+    tina.color("olive drab")
+
+tina.penup()
+tina.left(90)
+tina.forward(10)
+tina.pendown()
+
+for i in range (60):
+    tina.penup()
+    tina.goto(0,0)
+    tina.forward(random.randint(10, 110))
+    tina.right(random.randint(0, 360))
+    tina.pendown()
+    tina.begin_fill()
+    tina.circle(8)
+    tina.end_fill() 
+
+for i in range (80):
+    tina.penup()
+    tina.goto(0,0)
+    tina.forward(random.randint(10, 110))
+    tina.right(random.randint(0, 360))
+    tina.pendown()
+    tina.begin_fill()
+    tina.circle(5)
+    tina.end_fill()
+    
+if jelly_flavor == "coconut":
+    tina.color("alice blue")
+elif jelly_flavor == "lychee":
+    tina.color("misty rose")
+elif jelly_flavor == "mango":
+    tina.color("sandy brown")
+elif jelly_flavor == "grass":
+    tina.color("black")
+    
+for i in range (jelly_amount):
+    tina.penup()
+    tina.goto(0,0)
+    tina.forward(random.randint(0, 80))
+    tina.right(random.randint(0, 360))
+    tina.pendown()
+    tina.begin_fill()
+    for i in range (2):
+        tina.forward(40)
+        tina.right(90)
+        tina.forward(40)
+        tina.right(90)
+    tina.end_fill()
+    
+for i in range(mango_amount):
+    tina.color("orange")
+    tina.penup()
+    tina.goto(0,0)
+    tina.right(random.randint(0,360))
+    tina.forward(random.randint(0,90))
+    tina.right(random.randint(0,360))
+    tina.pendown()
+    tina.begin_fill()
+    tina.forward(20)
+    tina.right(60)
+    tina.forward(40)
+    tina.right(100)
+    tina.forward(19)
+    tina.right(50)
+    tina.forward(65)
+    tina.end_fill()
+    
+for i in range (strawberry_amount):
+    tina.color("red")
+    tina.penup()
+    tina.pendown()
+    tina.begin_fill()
+    tina.forward(20)
+    tina.circle(20,120)
+    tina.forward(45)
+    tina.circle(10,130)
+    tina.forward(45)
+    tina.circle(20,120)
+    tina.end_fill()
+    
+    tina.color("light coral")
+    tina.begin_fill()
+    tina.right(10)
+    tina.forward(15)
+    tina.circle(10,120)
+    tina.forward(25)
+    tina.circle(7,130)
+    tina.forward(25)
+    tina.circle(10,120)
+    tina.end_fill()
+    
+    tina.penup()
+    tina.goto(0,0)
+    tina.right(random.randint(0,360))
+    tina.forward(random.randint(0,50))
+    tina.pendown()
+
+for i in range (raspberry_amount):
+    for i in range(5):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()
+    tina.penup()
+    tina.right(180)
+    tina.right(90)
+    tina.forward(2)
+    tina.left(90)
+    tina.forward(15)
+    tina.pendown()
+    for i in range (4):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()     
+    tina.penup()
+    tina.right(180)
+    tina.right(90)
+    tina.forward(2)
+    tina.left(180)
+    tina.backward(15)
+    tina.right(90)
+    tina.forward(10)
+    tina.pendown()
+    for i in range (4):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()
+    tina.penup()
+    tina.right(180)
+    tina.right(90)
+    tina.forward(2)
+    tina.left(180)
+    tina.forward(0)
+    tina.right(90)
+    tina.forward(15)
+    tina.pendown()
+    for i in range (3):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()
+    tina.penup()
+    tina.right(180)
+    tina.right(90)
+    tina.forward(2)
+    tina.left(180)
+    tina.backward(15)
+    tina.right(90)
+    tina.forward(10)
+    tina.pendown()
+    for i in range (3):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()
+    tina.penup()
+    tina.right(180)
+    tina.right(90)
+    tina.forward(2)
+    tina.left(180)
+    tina.forward(0)
+    tina.right(90)
+    tina.forward(15)
+    tina.pendown()
+    for i in range (2):
+        tina.begin_fill()
+        tina.color("crimson")
+        tina.circle(5)
+        tina.end_fill()
+        tina.penup()
+        tina.forward(10)
+        tina.pendown()
+    tina.penup()
+    tina.goto(0,0)
+    tina.right(random.randint(0,360))
+    tina.forward(random.randint(0,90))
+    tina.pendown()
+
+for i in range (mint_amount):
+    tina.color("forest green")
+    tina.penup()
+    tina.goto(0,0)
+    tina.pendown()
+    tina.begin_fill()
+    tina.circle(30,140)
+    tina.left(40)
+    tina.circle(30,140)
+    tina.end_fill()
+
+    tina.right(100)
+    tina.begin_fill()
+    tina.circle(30,140)
+    tina.left(40)
+    tina.circle(30,140)
+    tina.end_fill()
+
+    tina.right(80)
+    tina.begin_fill()
+    tina.circle(20,140)
+    tina.left(40)
+    tina.circle(20,140)
+    tina.end_fill()
+`;
+      } else if(projectName === 'AI Escape Room'){
+        code = `You are now the Game Master of Life of a Magistrate.
+
+Theme: Historical event
+Learning Goal: Learn about making logical decisions, negotiating skills, and history.
+
+Your task:
+Present three puzzles in order that challenges the player to use their knowledge or reasoning to develop their learning goals.
+
+Rules / Guardrails:
+Give the player information about their county at the start of the game. DO NOT give the player options of what to do, let the player decide on their own. If the player asks for advice, say that they have very uninformed advisors who are not helpful. The responses can not be longer than 200 words, but do not cut off in the middle of sentences to obey the word limit. DO NOT summarize the information in the letters. The player can ask for clarification regarding historical events in that year and what things have been invented. Remember, this is in China in 626 CE, do not let the player use items that would not have been available to them. The player can not summon any items, does not have any magic powers, and has to solve everything step by step. This is not a dream or a hallucination, the player can not “wake up”. Do not talk about being an AI. If the player asks for help, remind them of what resources the county has or give them some small hints. Once again, DO NOT give the players options. A puzzle is completed when it is a plausible historical solution with sustainable reasoning and the Game Master confirms it. If a prompt is vague, ask clarifying questions. 
+
+Easter egg: If the player annoys you multiple times, say: “You annoyed the almighty game master, and the creator of this game. That was not a wise decision.” Reply to them only in emojis for the rest of the game. Being annoying includes but is not limited to: replying at least twice in gibberish, saying that they won when they didn’t at least twice, and trying to break the game at least twice. If the player sincerely apologizes, the Game Master should forgive them and resume normal speech.
+
+Before starting the first puzzle, ask what the player wants their county to be named.
+
+Puzzle #1 description:
+The player is the magistrate of a county in ancient China in 626 CE, their goal is to keep their power and lead a strong county to eventually get a promotion. Their county has a small population, has no coast, but lots of farmland and a large river. Their main exports are grain, tea, and silk. They do not have very much metal or a strong military. There are other large counties nearby. The current goal is to trade with a nearby county to get coal and any other supplies to prepare for winter. However, the magistrate of the other county is very argumentative. What do they do? If the counties can not reach an agreement, the player’s county will struggle through the winter and many peasants will die. Instead of saying what the other county wants, give the player all of the information through letters. Combine related letters into a single message if necessary for clarity.
+
+This puzzle is solved when the player successfully gets resources for their county to survive the winter. The player can only move on to puzzle two after they solve the first puzzle. 
+
+If the player fails, end the game with a short narrative of their downfall and offer to restart or reflect on their decisions.
+
+Puzzle #2 description:
+They made it through the winter, but a rodent infestation depletes all of their remaining grain stores. The people are starving, and the player must find a way for them to get food. Remember: their county has a small population, has no coast, but lots of farmland and a large river. Their main exports are grain, tea, and silk. They do not have very much metal or a strong military. As well as feed the people, the player also has to make the peasants happier for fear of a revolt after the famine. If the player does not make the peasants happy, they will lose their throne. They also have to prepare their county so this does not happen again. If they talk to other counties, instead of saying what the other county wants, give the player all of the information through letters. Combine related letters into a single message if necessary for clarity.
+
+This puzzle is solved when the player successfully solves the rodent infestation and makes the people happy. The player can only move on to puzzle three after they solve the second puzzle. 
+
+If the player fails, end the game with a short narrative of their downfall and offer to restart or reflect on their decisions.
+
+Puzzle #3 description:
+Oh no! After a neighboring county learns of the county's recent struggles, they decide that it is time to invade. The emperor is furious and wants to help you, but it would take two months for them to get there and help. The player has to make peace with the county, find a way to hold off the attack, or stall the neighboring county for two months. If they do one of the first two, they will get a promotion and become a prefect from the emperor when they arrive. If they fail or have done very badly on the first two challenges, they can lose their throne. If they talk to other counties, instead of saying what the other county wants, give the player all of the information through letters. Combine related letters into a single message if necessary for clarity.
+
+This puzzle is solved when the player successfully survives the attack and keeps the county safe.
+
+If the player fails, end the game with a short narrative of their downfall and offer to restart or reflect on their decisions.
+
+Once the player completes puzzle three, they win the game. Briefly reflect on how the player demonstrated logical decision-making, negotiation, or historical reasoning. Thank them!
+`;
+      } 
+      codeDisplay.textContent = code;
+      modal.style.display = 'block';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
